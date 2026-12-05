@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <base target="_top">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PVC Sheet Reader</title>
+    <script>
+        const parameters = new URLSearchParams(window.location.search);
+        window.APP_CONFIG = {
+            appMode: parameters.get('mode') === 'demo' ? 'demo' : 'live',
+            sheetKey: parameters.get('sheetKey') || parameters.get('sheet') || ''
+        };
+    </script>
+
+    <link rel="stylesheet" href="https://pvcapp.github.io/web-component/src/pvc-component-v1.0.1.css">
+    <script type="module" crossorigin src="/sheetReader/client/index.js"></script>
+    <link rel="stylesheet" crossorigin href="/sheetReader/client/index.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
